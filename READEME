@@ -1,0 +1,146 @@
+espetinhov5/
+│
+├── app/
+│   ├── controllers/
+│   │   ├── AuthController.php
+│   │   ├── DashboardController.php
+│   │   ├── PedidoController.php
+│   │   ├── AdminController.php
+│   │   ├── HistoricoController.php
+│   │   ├── ImpressaoController.php
+│   │
+│   ├── models/
+│   │   ├── Usuario.php
+│   │   ├── Produto.php
+│   │   ├── Grupo.php
+│   │   ├── Mesa.php
+│   │   ├── Pedido.php
+│   │   ├── Atendimento.php
+│   │   ├── Impressora.php
+│   │   ├── FilaImpressao.php
+│   │   
+│   ├── services/ 
+│   │   ├── ImpressoraService.php
+│   │   ├── CupomService.php
+│   │
+│   ├── views/
+│   │   ├── impressao/
+│   │   │   ├── index.php
+│   │   │
+│   │   ├── layouts/
+│   │   │   ├── header.php
+│   │   │   ├── footer.php
+│   │   │
+│   │   ├── auth/
+│   │   │   ├── login.php
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── index.php
+│   │   ├
+│   │   ├── historico/
+│   │   │   ├── index.php
+│   │   │   ├── ver.php
+│   │   │   
+│   │   │
+│   │   ├── pedido/
+│   │   │   ├── modal.php
+│   │   │   ├── index.php
+│   │   │   ├── mobile.php
+│   │   │
+│   │   ├── admin/
+│   │       ├── usuarios.php
+│   │       ├── produtos.php
+│   │       ├── grupos.php 
+│   │       ├── editar_produto.php
+│   │       ├── impressoras.php
+│
+├── config/
+│   ├── database.php
+│   ├── config.php
+│
+├── core/
+│   ├── Router.php
+│   ├── Controller.php
+│   ├── Model.php
+│
+├── public/
+│   ├── uploads
+│   ├── index.php   ← PONTO DE ENTRADA DO SISTEMA
+│   ├── .htaccess
+│   ├── js/
+│   │   ├── pedido.js
+│   ├── assets/
+│       ├── img/
+│           ├── logo.png
+│       ├── css/
+│           ├── tema-escuro.css
+│           ├── pdv.css
+│           ├── admin.css
+│           ├── auth.css
+│           ├── dashboard.css
+│
+├── storage/
+│
+└── banco.sql
+
+
+
+acesso local ao sistema:
+    http://192.168.68.249/espetinhov5/public/dashboard
+
+
+----------------------------------------
+🚀 ETAPA 2 — Inserir suas 4 impressoras
+
+Depois execute (ajuste IP depois quando estiver no caixa):
+
+INSERT INTO impressoras (nome, ip) VALUES
+('Cozinha Espetos', '192.168.0.101'),
+('Cozinha Porções', '192.168.0.102'),
+('Bebidas', '192.168.0.103'),
+('Sucos', '192.168.0.104');
+
+IMPORTANTE
+
+Quando for testar no restaurante:
+
+Ajuste IP das impressoras na tabela impressoras
+
+Confirme que todas estão com porta 9100
+
+Todas devem estar na mesma rede do PC
+
+
+✅ A porta 9100 é padrão da ELGIN i8
+
+Se não funcionar, pode testar:
+
+9100
+
+8008
+
+9101
+
+Mas normalmente é 9100.
+
+telnet 192.168.68.45 9100
+Se abrir tela preta = porta aberta = ok
+
+Se não conectar = problema de rede
+
+prompt:
+resuma tudo que falamos ate agora em 
+tópicos importantes, para eu continuar 
+em outra conversa, sem bem especifico 
+em cada ponto importante.
+
+sobre as rotas:
+Router usa if manual,
+
+------------------
+
+roda no banco para adcionar img
+
+UPDATE produtos 
+SET imagem = 'coca.jpg'
+WHERE nome ILIKE '%coca zero%';
