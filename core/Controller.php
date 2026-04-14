@@ -11,4 +11,6 @@ class Controller {
         require_once __DIR__ . '/../app/views/layouts/footer.php';
     }
 
+
+    
 }
